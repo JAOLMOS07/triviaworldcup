@@ -1,0 +1,338 @@
+[
+  {
+    "key": "mex",
+    "name": "México",
+    "iso": "mx",
+    "flag": "🇲🇽",
+    "group": "A"
+  },
+  {
+    "key": "rsa",
+    "name": "Sudáfrica",
+    "iso": "za",
+    "flag": "🇿🇦",
+    "group": "A"
+  },
+  {
+    "key": "kor",
+    "name": "Corea del Sur",
+    "iso": "kr",
+    "flag": "🇰🇷",
+    "group": "A"
+  },
+  {
+    "key": "cze",
+    "name": "Rep. Checa",
+    "iso": "cz",
+    "flag": "🇨🇿",
+    "group": "A"
+  },
+  {
+    "key": "can",
+    "name": "Canadá",
+    "iso": "ca",
+    "flag": "🇨🇦",
+    "group": "B"
+  },
+  {
+    "key": "bih",
+    "name": "Bosnia",
+    "iso": "ba",
+    "flag": "🇧🇦",
+    "group": "B"
+  },
+  {
+    "key": "qat",
+    "name": "Catar",
+    "iso": "qa",
+    "flag": "🇶🇦",
+    "group": "B"
+  },
+  {
+    "key": "sui",
+    "name": "Suiza",
+    "iso": "ch",
+    "flag": "🇨🇭",
+    "group": "B"
+  },
+  {
+    "key": "bra",
+    "name": "Brasil",
+    "iso": "br",
+    "flag": "🇧🇷",
+    "group": "C"
+  },
+  {
+    "key": "mar",
+    "name": "Marruecos",
+    "iso": "ma",
+    "flag": "🇲🇦",
+    "group": "C"
+  },
+  {
+    "key": "hai",
+    "name": "Haití",
+    "iso": "ht",
+    "flag": "🇭🇹",
+    "group": "C"
+  },
+  {
+    "key": "sco",
+    "name": "Escocia",
+    "iso": "gb-sct",
+    "flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+    "group": "C"
+  },
+  {
+    "key": "usa",
+    "name": "Estados Unidos",
+    "iso": "us",
+    "flag": "🇺🇸",
+    "group": "D"
+  },
+  {
+    "key": "par",
+    "name": "Paraguay",
+    "iso": "py",
+    "flag": "🇵🇾",
+    "group": "D"
+  },
+  {
+    "key": "aus",
+    "name": "Australia",
+    "iso": "au",
+    "flag": "🇦🇺",
+    "group": "D"
+  },
+  {
+    "key": "tur",
+    "name": "Turquía",
+    "iso": "tr",
+    "flag": "🇹🇷",
+    "group": "D"
+  },
+  {
+    "key": "ger",
+    "name": "Alemania",
+    "iso": "de",
+    "flag": "🇩🇪",
+    "group": "E"
+  },
+  {
+    "key": "civ",
+    "name": "Costa de Marfil",
+    "iso": "ci",
+    "flag": "🇨🇮",
+    "group": "E"
+  },
+  {
+    "key": "ecu",
+    "name": "Ecuador",
+    "iso": "ec",
+    "flag": "🇪🇨",
+    "group": "E"
+  },
+  {
+    "key": "cuw",
+    "name": "Curazao",
+    "iso": "cw",
+    "flag": "🇨🇼",
+    "group": "E"
+  },
+  {
+    "key": "ned",
+    "name": "Países Bajos",
+    "iso": "nl",
+    "flag": "🇳🇱",
+    "group": "F"
+  },
+  {
+    "key": "jpn",
+    "name": "Japón",
+    "iso": "jp",
+    "flag": "🇯🇵",
+    "group": "F"
+  },
+  {
+    "key": "swe",
+    "name": "Suecia",
+    "iso": "se",
+    "flag": "🇸🇪",
+    "group": "F"
+  },
+  {
+    "key": "tun",
+    "name": "Túnez",
+    "iso": "tn",
+    "flag": "🇹🇳",
+    "group": "F"
+  },
+  {
+    "key": "bel",
+    "name": "Bélgica",
+    "iso": "be",
+    "flag": "🇧🇪",
+    "group": "G"
+  },
+  {
+    "key": "egy",
+    "name": "Egipto",
+    "iso": "eg",
+    "flag": "🇪🇬",
+    "group": "G"
+  },
+  {
+    "key": "irn",
+    "name": "Irán",
+    "iso": "ir",
+    "flag": "🇮🇷",
+    "group": "G"
+  },
+  {
+    "key": "nzl",
+    "name": "Nueva Zelanda",
+    "iso": "nz",
+    "flag": "🇳🇿",
+    "group": "G"
+  },
+  {
+    "key": "esp",
+    "name": "España",
+    "iso": "es",
+    "flag": "🇪🇸",
+    "group": "H"
+  },
+  {
+    "key": "cpv",
+    "name": "Cabo Verde",
+    "iso": "cv",
+    "flag": "🇨🇻",
+    "group": "H"
+  },
+  {
+    "key": "ksa",
+    "name": "Arabia Saudita",
+    "iso": "sa",
+    "flag": "🇸🇦",
+    "group": "H"
+  },
+  {
+    "key": "uru",
+    "name": "Uruguay",
+    "iso": "uy",
+    "flag": "🇺🇾",
+    "group": "H"
+  },
+  {
+    "key": "fra",
+    "name": "Francia",
+    "iso": "fr",
+    "flag": "🇫🇷",
+    "group": "I"
+  },
+  {
+    "key": "sen",
+    "name": "Senegal",
+    "iso": "sn",
+    "flag": "🇸🇳",
+    "group": "I"
+  },
+  {
+    "key": "nor",
+    "name": "Noruega",
+    "iso": "no",
+    "flag": "🇳🇴",
+    "group": "I"
+  },
+  {
+    "key": "irq",
+    "name": "Irak",
+    "iso": "iq",
+    "flag": "🇮🇶",
+    "group": "I"
+  },
+  {
+    "key": "arg",
+    "name": "Argentina",
+    "iso": "ar",
+    "flag": "🇦🇷",
+    "group": "J"
+  },
+  {
+    "key": "alg",
+    "name": "Argelia",
+    "iso": "dz",
+    "flag": "🇩🇿",
+    "group": "J"
+  },
+  {
+    "key": "aut",
+    "name": "Austria",
+    "iso": "at",
+    "flag": "🇦🇹",
+    "group": "J"
+  },
+  {
+    "key": "jor",
+    "name": "Jordania",
+    "iso": "jo",
+    "flag": "🇯🇴",
+    "group": "J"
+  },
+  {
+    "key": "por",
+    "name": "Portugal",
+    "iso": "pt",
+    "flag": "🇵🇹",
+    "group": "K"
+  },
+  {
+    "key": "cod",
+    "name": "RD del Congo",
+    "iso": "cd",
+    "flag": "🇨🇩",
+    "group": "K"
+  },
+  {
+    "key": "uzb",
+    "name": "Uzbekistán",
+    "iso": "uz",
+    "flag": "🇺🇿",
+    "group": "K"
+  },
+  {
+    "key": "col",
+    "name": "Colombia",
+    "iso": "co",
+    "flag": "🇨🇴",
+    "group": "K"
+  },
+  {
+    "key": "eng",
+    "name": "Inglaterra",
+    "iso": "gb-eng",
+    "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    "group": "L"
+  },
+  {
+    "key": "cro",
+    "name": "Croacia",
+    "iso": "hr",
+    "flag": "🇭🇷",
+    "group": "L"
+  },
+  {
+    "key": "gha",
+    "name": "Ghana",
+    "iso": "gh",
+    "flag": "🇬🇭",
+    "group": "L"
+  },
+  {
+    "key": "pan",
+    "name": "Panamá",
+    "iso": "pa",
+    "flag": "🇵🇦",
+    "group": "L"
+  }
+]

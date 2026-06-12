@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Mundial de Trivia — Editor de preguntas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap" style="max-width:820px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div class="brand"><span class="ball">✏️</span> EDITOR DE <b>PREGUNTAS</b></div>
+    <a href="/" class="muted" style="color:var(--muted);">← Inicio</a>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3 id="form-title">Nueva pregunta</h3>
+    <div style="margin-top:14px;">
+      <label>Pregunta</label>
+      <textarea id="f-text" rows="2" placeholder="Ej: ¿Cuál es el río más largo del mundo?"></textarea>
+    </div>
+    <div class="row" style="margin-top:12px;">
+      <div><label>Opción 1</label><input id="f-o0"></div>
+      <div><label>Opción 2</label><input id="f-o1"></div>
+    </div>
+    <div class="row" style="margin-top:12px;">
+      <div><label>Opción 3</label><input id="f-o2"></div>
+      <div><label>Opción 4</label><input id="f-o3"></div>
+    </div>
+    <div class="row" style="margin-top:12px;">
+      <div>
+        <label>Respuesta correcta</label>
+        <select id="f-correct">
+          <option value="0">Opción 1</option><option value="1">Opción 2</option>
+          <option value="2">Opción 3</option><option value="3">Opción 4</option>
+        </select>
+      </div>
+      <div><label>Categoría (opcional)</label><input id="f-cat" placeholder="Ej: Matemáticas"></div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:18px;">
+      <button class="btn" onclick="saveForm()" id="f-save">＋ Agregar pregunta</button>
+      <button class="btn ghost hidden" id="f-cancel" onclick="cancelEdit()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3>Banco de preguntas <span class="muted" id="q-count"></span></h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn ghost" onclick="exportJson()">⬇️ Exportar</button>
+        <button class="btn ghost" onclick="document.getElementById('imp').click()">⬆️ Importar</button>
+        <input type="file" id="imp" accept=".json" class="hidden" onchange="importJson(event)">
+      </div>
+    </div>
+    <div id="qlist" style="margin-top:14px;"></div>
+  </div>
+  <p class="muted" style="margin-top:14px; font-size:.85rem;">
+    💡 Los cambios se guardan automáticamente en el servidor. También puedes editar directamente el archivo <b>data/questions.json</b>.
+  </p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let QS = [];
+let editIdx = null;
+const API = '/api/questions';
+
+function toast(msg, ok) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  if (ok) t.style.background = 'var(--green)';
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2500);
+}
+
+async function load() {
+  QS = await (await fetch(API)).json();
+  render();
+}
+async function persist() {
+  const r = await fetch(API, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(QS)
+  });
+  if (r.ok) toast('Guardado ✓', true); else toast('Error al guardar');
+}
+
+function render() {
+  $('q-count').textContent = '(' + QS.length + ')';
+  $('qlist').innerHTML = QS.map((q, i) => `
+    <div class="qlist-item">
+      <div class="qt">
+        <div>${q.text}</div>
+        <small>✓ ${q.options[q.correct]} ${q.category ? ' · ' + q.category : ''}</small>
+      </div>
+      <button class="btn ghost" style="padding:6px 12px;" onclick="editQ(${i})">✏️</button>
+      <button class="btn danger" style="padding:6px 12px;" onclick="delQ(${i})">🗑️</button>
+    </div>`).join('') || '<p class="muted">Aún no hay preguntas. Agrega la primera arriba. ☝️</p>';
+}
+
+function readForm() {
+  const text = $('f-text').value.trim();
+  const options = [0,1,2,3].map(i => $('f-o' + i).value.trim());
+  if (!text || options.some(o => !o)) { toast('Completa la pregunta y las 4 opciones'); return null; }
+  return { text, options, correct: +$('f-correct').value, category: $('f-cat').value.trim() };
+}
+function clearForm() {
+  ['f-text','f-o0','f-o1','f-o2','f-o3','f-cat'].forEach(id => $(id).value = '');
+  $('f-correct').value = '0';
+  editIdx = null;
+  $('form-title').textContent = 'Nueva pregunta';
+  $('f-save').textContent = '＋ Agregar pregunta';
+  $('f-cancel').classList.add('hidden');
+}
+function saveForm() {
+  const q = readForm();
+  if (!q) return;
+  if (editIdx === null) QS.push(q); else QS[editIdx] = q;
+  clearForm(); render(); persist();
+}
+function editQ(i) {
+  const q = QS[i];
+  $('f-text').value = q.text;
+  q.options.forEach((o, j) => $('f-o' + j).value = o);
+  $('f-correct').value = q.correct;
+  $('f-cat').value = q.category || '';
+  editIdx = i;
+  $('form-title').textContent = 'Editando pregunta #' + (i + 1);
+  $('f-save').textContent = '💾 Guardar cambios';
+  $('f-cancel').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function cancelEdit() { clearForm(); }
+function delQ(i) {
+  if (!confirm('¿Eliminar esta pregunta?')) return;
+  QS.splice(i, 1); render(); persist();
+}
+
+function exportJson() {
+  const blob = new Blob([JSON.stringify(QS, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'preguntas-mundial.json';
+  a.click();
+}
+function importJson(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data)) throw 0;
+      const valid = data.filter(q => q.text && Array.isArray(q.options) && q.options.length === 4 && q.correct >= 0 && q.correct <= 3);
+      QS = QS.concat(valid);
+      render(); persist();
+      toast(valid.length + ' preguntas importadas ✓', true);
+    } catch (e) { toast('Archivo inválido. Debe ser un JSON con el formato correcto.'); }
+  };
+  reader.readAsText(f);
+  ev.target.value = '';
+}
+
+load();
+</script>
+</body>
+</html>
